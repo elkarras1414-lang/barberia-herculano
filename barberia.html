@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbería Herculano</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: white;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(to right, red, yellow, blue);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 1rem;
+    }
+    .barbero {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 1rem;
+    }
+    .barbero img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-right: 1rem;
+    }
+    .agenda {
+      background: #f9f9f9;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    .cita {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem;
+      border-bottom: 1px solid #ddd;
+    }
+    .libre {
+      color: green;
+    }
+    .ocupado {
+      color: red;
+    }
+    button {
+      background: blue;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Barbería Herculano</h1>
+    <nav>
+      <a href="#barberos">Nuestros Barberos</a>
+      <a href="#agenda">Reservar Cita</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section id="barberos">
+      <h2>Nuestro Equipo</h2>
+      <div class="barbero">
+        <img src="barbero1.jpg" alt="Barbero 1">
+        <div>
+          <h3>Juan Pérez</h3>
+          <p>Especialista en cortes clásicos y afeitados tradicionales.</p>
+        </div>
+      </div>
+      <div class="barbero">
+        <img src="barbero2.jpg" alt="Barbero 2">
+        <div>
+          <h3>Carlos López</h3>
+          <p>Experto en estilos modernos y degradados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="agenda">
+      <h2>Agenda de la Semana</h2>
+      <div class="agenda" id="agenda-lista">
+        <!-- Aquí se cargan las citas dinámicamente -->
+      </div>
+      <h3>Reservar nueva cita</h3>
+      <form id="form-cita">
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <input type="datetime-local" id="fecha" required>
+        <button type="submit">Reservar</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    let citas = [
+      { hora: "2025-09-18T10:00", cliente: "" },
+      { hora: "2025-09-18T11:00", cliente: "Pedro" },
+      { hora: "2025-09-18T12:00", cliente: "" }
+    ];
+
+    function renderAgenda() {
+      const agendaDiv = document.getElementById("agenda-lista");
+      agendaDiv.innerHTML = "";
+      citas.forEach((cita, index) => {
+        const div = document.createElement("div");
+        div.className = "cita";
+        div.innerHTML = `
+          <span>${new Date(cita.hora).toLocaleString()}</span>
+          <span class="${cita.cliente ? 'ocupado' : 'libre'}">
+            ${cita.cliente || 'Disponible'}
+          </span>
+          ${cita.cliente ? `<button onclick="cancelarCita(${index})">Cancelar</button>` : ""}
+        `;
+        agendaDiv.appendChild(div);
+      });
+    }
+
+    function cancelarCita(index) {
+      citas[index].cliente = "";
+      renderAgenda();
+    }
+
+    document.getElementById("form-cita").addEventListener("submit", e => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value;
+      const fecha = document.getElementById("fecha").value;
+      const cita = citas.find(c => c.hora === fecha && !c.cliente);
+      if (cita) {
+        cita.cliente = nombre;
+        renderAgenda();
+      } else {
+        alert("Hora no disponible");
+      }
+    });
+
+    renderAgenda();
+  </script>
+</body>
+</html>
